@@ -1,20 +1,25 @@
+
 const Cart = require("../models/Cart");
 const productService = require("./productService");
 const createError = require("../utils/createError");
 
 const addItemToCart = async (userId, productId, quantity = 1) => {
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    throw createError(
+      400,
+      "Quantity must be between 1 and 10.",
+      "INVALID_QUANTITY"
+    );
+  }
+
   const product = productService.getProductById(productId);
 
   if (!product) {
     throw createError(
       410,
       "Product not found or expired. Please search again.",
-      "PRODUCT_EXPIRED",
+      "PRODUCT_EXPIRED"
     );
-  }
-
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
-    throw createError("Quantity must be between 1 and 10.", 400);
   }
 
   let cart = await Cart.findOne({
@@ -30,9 +35,19 @@ const addItemToCart = async (userId, productId, quantity = 1) => {
     });
   }
 
-  const existingItem = cart.items.find((item) => item.productId === productId);
+  const existingItem = cart.items.find(
+    (item) => item.productId === productId
+  );
 
   if (existingItem) {
+    if (existingItem.quantity + quantity > 10) {
+      throw createError(
+        400,
+        "Maximum quantity per product is 10.",
+        "MAX_QUANTITY_EXCEEDED"
+      );
+    }
+
     existingItem.quantity += quantity;
   } else {
     cart.items.push({

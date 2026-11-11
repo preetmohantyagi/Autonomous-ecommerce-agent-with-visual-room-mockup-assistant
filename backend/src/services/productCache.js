@@ -17,7 +17,7 @@ const getProduct = (productId) => {
     return null;
   }
 
-  if (Date.now() > cached.expiresAt) {
+  if (Date.now() >= cached.expiresAt) {
     cache.delete(productId);
     return null;
   }

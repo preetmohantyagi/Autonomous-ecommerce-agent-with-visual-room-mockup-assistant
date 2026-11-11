@@ -34,7 +34,7 @@ app.get("/health", (req, res) => {
 app.use("/api", generalLimiter);
 app.use("/api/auth", authRoutes);
 
-app.use("/api/auth", authRoutes);
+
 app.use("/api/conversations", conversationRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/products", productRoutes);

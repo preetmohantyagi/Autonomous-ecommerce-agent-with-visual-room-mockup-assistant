@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const cartItemSchema = new mongoose.Schema(
@@ -38,6 +37,7 @@ const cartItemSchema = new mongoose.Schema(
       type: Number,
       default: 1,
       min: 1,
+      max: 10,
     },
 
     reason: {
@@ -47,7 +47,7 @@ const cartItemSchema = new mongoose.Schema(
   },
   {
     _id: false,
-  }
+  },
 );
 
 const cartSchema = new mongoose.Schema(
@@ -73,6 +73,10 @@ const cartSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 0,
+      validate: {
+        validator: Number.isSafeInteger,
+        message: "Budget must be a safe integer.",
+      },
     },
 
     status: {
@@ -101,7 +105,7 @@ const cartSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 cartSchema.index({ user: 1, updatedAt: -1 });

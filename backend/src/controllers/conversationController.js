@@ -1,6 +1,5 @@
 
 const conversationService = require("../services/conversationService");
-const aiService = require("../services/aiService");
 
 const createConversation = async (req, res) => {
   const conversation = await conversationService.createConversation(
