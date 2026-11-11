@@ -46,4 +46,4 @@ async function sendMessageToAI(
 }
 
 module.exports = { sendMessageToAI };
-s;
+;

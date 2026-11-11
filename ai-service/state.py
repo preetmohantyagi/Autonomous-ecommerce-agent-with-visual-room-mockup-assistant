@@ -9,7 +9,7 @@ class AgentState(TypedDict):
     brand: str
     use_case: str
     preferences: list[str]
-    products: list[dict]a
+    products: list[dict]
     reply: str
     intent: str
     requires_clarification: bool

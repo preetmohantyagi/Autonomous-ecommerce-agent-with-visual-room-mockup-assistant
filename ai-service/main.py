@@ -39,7 +39,7 @@ async def chat(request: ShoppingRequest):
             reply=result["reply"],
             intent=result["intent"],
             requires_clarification=result["requires_clarification"],
-            trace=result["trace"]
+            trace=result["trace"],
             category=result["category"],
             budget=result["budget"],
             brand=result["brand"],

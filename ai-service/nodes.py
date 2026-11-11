@@ -55,21 +55,17 @@ Return only the category name.
 
 def extract_requirements(state: AgentState):
     messages = [
-        SystemMessage(content="""
+        SystemMessage(content=f"""
 Extract shopping requirements from the conversation.
 
 Return ONLY valid JSON with these fields:
-{
+{{
     "category": "product category or empty string",
     "budget": 0,
     "brand": "brand or empty string",
     "use_case": "intended use or empty string",
     "preferences": []
-}
-f"""
-Existing requirements:
-{state.get("requirements", {})}
-"""
+}}
 
 Rules:
 - Budget must be an integer in INR, not paise.
@@ -78,10 +74,12 @@ Rules:
 - Use conversation history to understand follow-up messages.
 - Never invent user preferences.
 - Return only JSON, without markdown.
-- Existing requirements are provided below.
 - Preserve previously extracted values unless the user explicitly changes them.
 - Merge new information from the current message with existing requirements.
 - Never replace a known value with an empty value.
+
+Existing requirements:
+{state.get("requirements", {})}
 """),
         *get_conversation_messages(state),
         HumanMessage(content=state["user_message"])
