@@ -40,7 +40,8 @@ Return only the category name.
         "shopping",
         "product_comparison",
         "general_question",
-        "other"
+        "other",
+        "room_visualization"
     ]
 
     if intent not in valid_intents:
@@ -109,6 +110,7 @@ Current extracted requirements:
 - Brand: {state.get("brand", "")}
 - Use case: {state.get("use_case", "")}
 - Preferences: {state.get("preferences", [])}
+
 Available products:
 {json.dumps(state.get("products", []), ensure_ascii=False, indent=2)}
 
@@ -158,4 +160,30 @@ Rules:
         "reply": reply,
         "requires_clarification": requires_clarification,
         "trace": state.get("trace", []) + ["AI response generated"]
+    }
+
+
+def prepare_visual_prompt(state: AgentState):
+    
+    if state.get("intent") != "room_visualization":
+        return {"visual_prompt": ""}
+    messages = [
+        SystemMessage(content="""
+Create a detailed image-generation prompt for a room mockup.
+
+Include:
+- Room type
+- Furniture and products
+- Colors and layout
+- Lighting and interior style
+
+Return only the image prompt.
+"""),
+        HumanMessage(content=state["user_message"])
+    ]
+
+    response = llm.invoke(messages)
+
+    return {
+        "visual_prompt": response.content.strip()
     }

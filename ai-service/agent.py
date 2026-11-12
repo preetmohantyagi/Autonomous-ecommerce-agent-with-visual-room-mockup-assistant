@@ -27,5 +27,6 @@ def run_agent(user_message: str, conversation_history: list = None, requirements
         "reply": result["reply"],
         "intent": result["intent"],
         "requires_clarification": result["requires_clarification"],
-        "trace": result["trace"]
+        "trace": result["trace"],
+        "visual_prompt": result.get("visual_prompt", ""),
     }

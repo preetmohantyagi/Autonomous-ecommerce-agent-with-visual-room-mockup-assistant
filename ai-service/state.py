@@ -14,3 +14,4 @@ class AgentState(TypedDict):
     intent: str
     requires_clarification: bool
     trace: list[str]
+    visual_prompt: str

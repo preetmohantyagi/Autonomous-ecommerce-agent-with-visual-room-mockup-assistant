@@ -20,3 +20,4 @@ class AgentResponse(BaseModel):
     brand: str = ""
     use_case: str = ""
     preferences: list[str] = Field(default_factory=list)
+    visual_prompt: str = ""

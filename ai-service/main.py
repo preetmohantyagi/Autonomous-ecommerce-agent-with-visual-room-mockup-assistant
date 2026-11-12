@@ -44,8 +44,8 @@ async def chat(request: ShoppingRequest):
             budget=result["budget"],
             brand=result["brand"],
             use_case=result["use_case"],
-            preferences=result["preferences"]
-        )
+            preferences=result["preferences"],
+            visual_prompt=result.get("visual_prompt", ""),        )
 
     except Exception:
         raise HTTPException(

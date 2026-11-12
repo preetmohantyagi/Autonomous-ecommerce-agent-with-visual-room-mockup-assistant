@@ -2,7 +2,7 @@ const Conversation = require("../models/Conversation");
 const createError = require("../utils/createError");
 const aiService = require("./aiService");
 const productService = require("./productService");
-const { rankProducts } = require("./productRankingService");
+const { rankProducts, compareProducts } = require("./productRankingService");
 
 const getUserConversations = async (userId) => {
   return Conversation.find({ user: userId })
@@ -47,11 +47,24 @@ const sendMessage = async (conversationId, userId, message) => {
     requirements,
   );
   let finalResponse = aiResponse;
+  let visualPrompt = "";
+  if (aiResponse.intent === "room_visualization") {
+    visualPrompt = aiResponse.visual_prompt || "";
+  }
 
   if (
     ["shopping", "product_comparison"].includes(aiResponse.intent) &&
     !aiResponse.requires_clarification
   ) {
+    products = rankProducts(
+      products,
+      aiResponse.preferences,
+      aiResponse.budget * 100,
+    );
+
+    if (aiResponse.intent === "product_comparison") {
+      products = compareProducts(products);
+    }
     finalResponse = await aiService.sendMessageToAI(
       message,
       conversationHistory,
@@ -63,11 +76,7 @@ const sendMessage = async (conversationId, userId, message) => {
         use_case: aiResponse.use_case,
         preferences: aiResponse.preferences,
       },
-      (products = rankProducts(
-        products,
-        aiResponse.preferences,
-        aiResponse.budget * 100,
-      )),
+      products,
     );
   }
   const title =
@@ -125,6 +134,7 @@ const sendMessage = async (conversationId, userId, message) => {
     requiresClarification: finalResponse.requires_clarification,
     trace: finalResponse.trace,
     products,
+    visualPrompt,
   };
 };
 

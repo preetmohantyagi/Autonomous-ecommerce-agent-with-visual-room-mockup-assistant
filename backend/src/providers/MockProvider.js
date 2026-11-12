@@ -1,4 +1,3 @@
-
 const products = [
   {
     id: "mock-laptop-001",
@@ -11,6 +10,7 @@ const products = [
     image: "",
     retailer: "Mock Store",
     productUrl: "",
+    reviews: [],
   },
   {
     id: "mock-phone-001",
@@ -23,6 +23,7 @@ const products = [
     image: "",
     retailer: "Mock Store",
     productUrl: "",
+    reviews: [],
   },
   {
     id: "mock-headphones-001",
@@ -35,6 +36,7 @@ const products = [
     image: "",
     retailer: "Mock Store",
     productUrl: "",
+    reviews: [],
   },
 ];
 
@@ -49,8 +51,7 @@ const searchProducts = async ({ query = "", category = "" }) => {
       product.description.toLowerCase().includes(searchTerm);
 
     const matchesCategory =
-      !categoryTerm ||
-      product.category.toLowerCase() === categoryTerm;
+      !categoryTerm || product.category.toLowerCase() === categoryTerm;
 
     return matchesQuery && matchesCategory;
   });
