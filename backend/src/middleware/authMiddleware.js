@@ -3,7 +3,11 @@ const TokenBlacklist = require("../models/TokenBlacklist");
 
 const authMiddleware = async (req, res, next) => {
   try {
-    const token = req.cookies?.accessToken;
+    const authorization = req.get("Authorization") || "";
+    const bearerToken = authorization.startsWith("Bearer ")
+      ? authorization.slice(7).trim()
+      : null;
+    const token = bearerToken || req.cookies?.accessToken;
 
     if (!token) {
       return res.status(401).json({

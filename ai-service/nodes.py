@@ -23,6 +23,7 @@ Analyze the user's message and identify their intent.
 Return only one category:
 - shopping
 - product_comparison
+- room_visualization
 - general_question
 - other
 

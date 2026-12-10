@@ -52,10 +52,15 @@ const sendMessage = async (conversationId, userId, message) => {
     visualPrompt = aiResponse.visual_prompt || "";
   }
 
+  let products = [];
   if (
     ["shopping", "product_comparison"].includes(aiResponse.intent) &&
     !aiResponse.requires_clarification
   ) {
+    products = await productService.searchProducts({
+      query: aiResponse.brand || "",
+      category: aiResponse.category || "",
+    });
     products = rankProducts(
       products,
       aiResponse.preferences,
@@ -98,8 +103,8 @@ const sendMessage = async (conversationId, userId, message) => {
             { role: "user", content: message },
             {
               role: "assistant",
-              content: aiResponse.reply,
-              trace: aiResponse.trace,
+              content: finalResponse.reply,
+              trace: finalResponse.trace,
             },
           ],
         },

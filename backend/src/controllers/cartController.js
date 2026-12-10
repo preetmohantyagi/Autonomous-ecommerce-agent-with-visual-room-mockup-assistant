@@ -1,5 +1,6 @@
 const cartService = require("../services/cartService");
 const Cart = require("../models/Cart");
+const createError = require("../utils/createError");
 const {
   optimizeUserCart,
   approveUserCart,
@@ -88,6 +89,11 @@ const clearUserCart = async (req, res) => {
     cart,
   });
 };
+const getCartSummary = async (req, res) => {
+  const summary = await getCartSummaryService(req.user.id);
+  res.status(200).json({ success: true, data: summary });
+};
+
 const requestVisualization = async (req, res) => {
   const cart = await Cart.findOne({
     user: req.user.id,
@@ -114,5 +120,7 @@ module.exports = {
   updateCartItem,
   removeCartItem,
   clearUserCart,
-  requestVisualization
+  requestVisualization,
+  optimizeCart,
+  getCartSummary,
 };

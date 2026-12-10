@@ -20,10 +20,13 @@ const login = async (req, res) => {
 
   setAuthCookie(res, result.token);
 
+  const isNativeClient = req.get("X-Client-Type") === "mobile";
+
   res.status(200).json({
     success: true,
     data: {
       user: result.user,
+      ...(isNativeClient ? { token: result.token } : {}),
     },
   });
 };

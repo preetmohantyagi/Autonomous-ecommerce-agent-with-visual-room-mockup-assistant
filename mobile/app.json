@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "RoomCart",
+    "slug": "roomcart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "com.roomcart.mobile" },
+    "plugins": ["expo-secure-store"]
+  }
+}

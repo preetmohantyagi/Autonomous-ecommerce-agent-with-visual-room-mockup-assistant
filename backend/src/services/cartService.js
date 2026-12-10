@@ -24,6 +24,7 @@ const addItemToCart = async (userId, productId, quantity = 1) => {
 
   let cart = await Cart.findOne({
     user: userId,
+    status: "DRAFT",
   }).sort({ createdAt: -1 });
 
   if (!cart) {
@@ -33,14 +34,6 @@ const addItemToCart = async (userId, productId, quantity = 1) => {
       budgetMinor: 0,
     });
   }
-  if (cart) {
-    throw createError(
-      400,
-      "Approved cart cannot be modified.",
-      "CART_ALREADY_APPROVED",
-    );
-  }
-
   const existingItem = cart.items.find((item) => item.productId === productId);
 
   if (existingItem) {
@@ -337,7 +330,6 @@ const removeCartItem = async (userId, productId) => {
   return updatedCart;
 };
 const clearCart = async (userId) => {
-  c;
   const cart = await Cart.findOne({
     user: userId,
     status: "DRAFT",
