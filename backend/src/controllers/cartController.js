@@ -118,6 +118,7 @@ module.exports = {
   getCart,
   approveCart,
   updateCartItem,
+  removeItem,  
   removeCartItem,
   clearUserCart,
   requestVisualization,
